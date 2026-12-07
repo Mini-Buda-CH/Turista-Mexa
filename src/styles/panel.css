@@ -1,0 +1,175 @@
+/* Panel lateral */
+#side-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--color-not-quite-black);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-dim-grey);
+  overflow: hidden;
+}
+
+/* Botón para contraer o expandir el panel */
+#panel-herramientas {
+  display: flex;
+  gap: var(--spacing-8);
+  margin: var(--spacing-8) var(--spacing-8) 0;
+}
+
+#panel-herramientas .btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* Animación apagada */
+#btn-animacion[aria-pressed='false'] {
+  color: var(--color-greyple);
+}
+
+/* Datos del turno */
+#panel-datos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-top: 1px solid var(--color-dim-grey);
+}
+
+/* Bitácora */
+#log-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-12);
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#log-area::-webkit-scrollbar {
+  width: 8px;
+}
+#log-area::-webkit-scrollbar-thumb {
+  background: var(--color-dim-grey);
+  border-radius: var(--radius-pills);
+}
+
+/* Mensajes de la bitácora */
+.le {
+  padding: 3px 0 3px 10px;
+  border-left: 2px solid transparent;
+  color: var(--color-fog);
+}
+
+.le.turn {
+  color: var(--color-snow);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.le.good {
+  border-left-color: var(--color-spring-green);
+}
+.le.bad {
+  border-left-color: var(--color-ekko-red);
+}
+.le.warn {
+  border-left-color: var(--color-ember-orange);
+}
+.le.info {
+  color: var(--color-greyple);
+}
+
+/* Botones de acción */
+#controls {
+  padding: var(--spacing-12);
+  border-top: 1px solid var(--color-dim-grey);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-8);
+}
+
+/* Jugador en turno */
+#turn-info {
+  font-size: 14px;
+  color: var(--color-snow);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#turn-info .ti-txt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dados */
+#dice-display {
+  font-size: 1.8em;
+  line-height: 1.2;
+  color: var(--color-snow);
+  white-space: nowrap;
+}
+
+/* Panel contraído */
+@media (min-width: 901px) and (min-height: 521px) {
+  #side-panel.colapsado {
+    width: 72px;
+    overflow: visible;
+    position: relative;
+    z-index: var(--z-panel);
+  }
+
+  #side-panel.colapsado #panel-herramientas {
+    flex-direction: column;
+    align-items: center;
+    margin: var(--spacing-8) 0 0;
+  }
+  #side-panel.colapsado #log-area,
+  #side-panel.colapsado .ti-txt {
+    display: none;
+  }
+
+  #side-panel.colapsado #panel-datos {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: var(--spacing-12) var(--spacing-8);
+  }
+
+  #side-panel.colapsado #turn-info {
+    font-size: 20px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #side-panel.colapsado #dice-display {
+    font-size: 1.3em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+  }
+
+  #side-panel.colapsado #controls {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-8);
+    flex: 1;
+    align-content: start;
+  }
+
+  /* Nombre del botón a la izquierda */
+  #side-panel.colapsado .btn[data-tip]:hover::after,
+  #side-panel.colapsado .btn[data-tip]:focus-visible::after {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+  }
+}

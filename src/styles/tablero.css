@@ -1,0 +1,286 @@
+/* Área de juego */
+#main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Contenedor del tablero */
+#board-wrap {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+/* Tablero */
+#board {
+  display: grid;
+  grid-template-columns: 6fr repeat(9, 4.5fr) 6fr;
+  grid-template-rows: 6fr repeat(9, 4.5fr) 6fr;
+  gap: 1px;
+  --bs: calc(min(100cqw, 100cqh) - 16px);
+  width: var(--bs);
+  height: var(--bs);
+  font-size: calc(var(--bs) * 0.0125);
+  background: var(--color-not-quite-black);
+  border: 1px solid var(--color-not-quite-black);
+  border-radius: var(--radius-cards);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  transform-origin: 0 0;
+}
+
+/* Casillas */
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  text-align: center;
+  padding: 2px;
+  position: relative;
+  background: var(--color-dark-charcoal);
+  transition: background 0.15s;
+  overflow: hidden;
+}
+
+.cell:hover {
+  background: var(--surface-hover);
+}
+
+/* Centro del tablero */
+.cell.center {
+  grid-column: 2/11;
+  grid-row: 2/11;
+  background: var(--fondo-cosmico);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.cell.center:hover {
+  background: var(--fondo-cosmico);
+}
+
+/* Barra de color de la casilla */
+.cbar {
+  width: 100%;
+  height: 4px;
+  margin-bottom: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Barras de cartas y llamadas */
+.cbar-carta {
+  background: var(--color-carta);
+  opacity: 0.55;
+}
+
+.cbar-llamada {
+  background: var(--color-llamada);
+  opacity: 0.55;
+}
+
+/* Nombre de la casilla */
+.cn {
+  font-weight: 500;
+  color: var(--color-snow);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Precio */
+.cp {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-greyple);
+  font-size: 0.9em;
+  margin-top: 2px;
+}
+
+/* Color del dueño */
+.cowner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32%;
+  aspect-ratio: 1;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Fichas */
+.cpieces {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 3px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 2px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Ficha */
+.piece {
+  font-size: 1.75em;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: var(--radius-pills);
+  background: var(--pc);
+  border: 1.5px solid var(--color-snow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: var(--shadow-ficha);
+}
+
+/* Ficha del jugador en turno */
+.piece.activa {
+  box-shadow:
+    0 0 0 2px var(--color-hover-blurple),
+    var(--shadow-ficha);
+  z-index: 2;
+}
+
+/* Varias fichas en una casilla */
+.cpieces.many .piece {
+  font-size: 1.3em;
+}
+
+/* Casilla del jugador en turno */
+.cell.turno {
+  box-shadow: inset 0 0 0 2px var(--color-hover-blurple);
+}
+
+/* Casilla señalada */
+.cell.resalta {
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 2px var(--color-snow);
+}
+
+/* Propiedad hipotecada */
+.cmort {
+  font-size: 0.9em;
+  color: var(--color-error-texto);
+  font-weight: 500;
+}
+
+/* Casas y hoteles */
+.cbuild {
+  font-size: 1em;
+  margin-top: 2px;
+}
+
+/* Colores de los bloques */
+.bc-naranja {
+  background: var(--color-bloque-naranja);
+}
+.bc-rosa {
+  background: var(--color-bloque-rosa);
+}
+.bc-morado {
+  background: var(--color-bloque-morado);
+}
+.bc-azul-claro {
+  background: var(--color-bloque-azul-claro);
+}
+.bc-cafe {
+  background: var(--color-bloque-cafe);
+}
+.bc-amarillo {
+  background: var(--color-bloque-amarillo);
+}
+.bc-verde-claro {
+  background: var(--color-bloque-verde-claro);
+}
+.bc-azul-oscuro {
+  background: var(--color-bloque-azul-oscuro);
+}
+.bc-verde-oscuro {
+  background: var(--color-bloque-verde-oscuro);
+}
+.bc-rojo {
+  background: var(--color-bloque-rojo);
+}
+.bc-especial {
+  background: var(--color-dim-grey);
+}
+
+#logo-tablero {
+  width: 30%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.center-title {
+  color: var(--color-snow);
+  font-family: var(--font-display);
+  font-size: 3.2em;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Ficha que brinca durante la animación */
+.ficha-viva {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ficha-viva .piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 100%;
+}
+
+/* Sombra de la ficha en el piso */
+.ficha-viva .sombra {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3.2em;
+  height: 0.9em;
+  margin-left: -0.05em;
+  border-radius: var(--radius-pills);
+  background: var(--color-sombra);
+}
+
+/* Destello en la casilla de llegada */
+.cell.destello {
+  animation: destello 700ms ease-out;
+}
+
+@keyframes destello {
+  0% {
+    box-shadow: inset 0 0 0 0 var(--color-hover-blurple);
+  }
+
+  30% {
+    box-shadow: inset 0 0 0 5px var(--color-hover-blurple);
+  }
+
+  100% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}

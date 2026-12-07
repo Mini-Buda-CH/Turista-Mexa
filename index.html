@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turista Mexicano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Nunito:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/botones.css" />
+    <link rel="stylesheet" href="src/styles/inicio.css" />
+    <link rel="stylesheet" href="src/styles/encabezado.css" />
+    <link rel="stylesheet" href="src/styles/tablero.css" />
+    <link rel="stylesheet" href="src/styles/panel.css" />
+    <link rel="stylesheet" href="src/styles/modales.css" />
+    <link rel="stylesheet" href="src/styles/responsive.css" />
+  </head>
+  <body>
+    <!-- Iconos -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-dados" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="8.5" cy="8.5" r="0.6" />
+        <circle cx="15.5" cy="8.5" r="0.6" />
+        <circle cx="12" cy="12" r="0.6" />
+        <circle cx="8.5" cy="15.5" r="0.6" />
+        <circle cx="15.5" cy="15.5" r="0.6" />
+      </symbol>
+      <symbol id="i-comprar" viewBox="0 0 24 24">
+        <rect x="2" y="6" width="20" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6 12h.01M18 12h.01" />
+      </symbol>
+      <symbol id="i-subasta" viewBox="0 0 24 24">
+        <path d="m14 13-8.5 8.5a2.12 2.12 0 0 1-3-3L11 10" />
+        <path d="m16 16 6-6" />
+        <path d="m8 8 6-6" />
+        <path d="m9 7 8 8" />
+        <path d="m21 11-8-8" />
+      </symbol>
+      <symbol id="i-construir" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9v12h14V9" />
+        <path d="M10 21v-6h4v6" />
+      </symbol>
+      <symbol id="i-hipoteca" viewBox="0 0 24 24">
+        <path d="M3 21h18" />
+        <path d="M5 21v-10M9 21v-10M15 21v-10M19 21v-10" />
+        <path d="M12 3 3 8h18z" />
+      </symbol>
+      <symbol id="i-vender" viewBox="0 0 24 24">
+        <path d="m16 3 4 4-4 4" />
+        <path d="M20 7H8" />
+        <path d="m8 21-4-4 4-4" />
+        <path d="M4 17h12" />
+      </symbol>
+      <symbol id="i-terminar" viewBox="0 0 24 24">
+        <path d="M5 4l10 8-10 8z" />
+        <path d="M19 5v14" />
+      </symbol>
+      <symbol id="i-contraer" viewBox="0 0 24 24">
+        <path d="m6 17 5-5-5-5" />
+        <path d="m13 17 5-5-5-5" />
+      </symbol>
+      <symbol id="i-expandir" viewBox="0 0 24 24">
+        <path d="m11 17-5-5 5-5" />
+        <path d="m18 17-5-5 5-5" />
+      </symbol>
+      <symbol id="i-animacion" viewBox="0 0 24 24">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+        <path d="m6.3 6.3 2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1" />
+      </symbol>
+      <symbol id="i-animacion-off" viewBox="0 0 24 24">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+        <path d="m4 4 16 16" />
+      </symbol>
+    </svg>
+
+    <!-- Pantalla de inicio -->
+    <div id="screen-start">
+      <img
+        id="logo-inicio"
+        src="assets/img/logo-ch.png"
+        alt="CH"
+        width="596"
+        height="596"
+        onerror="this.style.display = 'none'"
+      />
+
+      <h1>Turista Mexicano</h1>
+      <p class="sub">Un recorrido por tierra Azteca</p>
+      <div class="start-card">
+        <label for="num-players">Número de jugadores:</label>
+        <select id="num-players" onchange="updatePInputs()">
+          <option value="2">2 jugadores</option>
+          <option value="3">3 jugadores</option>
+          <option value="4" selected>4 jugadores</option>
+          <option value="5">5 jugadores</option>
+          <option value="6">6 jugadores</option>
+          <option value="7">7 jugadores</option>
+          <option value="8">8 jugadores</option>
+        </select>
+        <label id="lbl-nombres">Nombres:</label>
+        <div id="player-grid" role="group" aria-labelledby="lbl-nombres"></div>
+        <label for="game-mode">Límite del juego:</label>
+        <select id="game-mode" onchange="updateModeInputs()">
+          <option value="largo">Juego largo (gana el último que no quiebre)</option>
+          <option value="tiempo">Con límite de tiempo (gana el más rico)</option>
+        </select>
+        <div id="time-wrap" class="piw">
+          <label for="time-limit">Minutos de juego:</label>
+          <input type="number" id="time-limit" min="1" value="120" />
+        </div>
+        <button class="btn-start" onclick="startGame()">¡A jugar!</button>
+      </div>
+    </div>
+
+    <!-- Pantalla del juego -->
+    <div id="screen-game">
+      <div id="header">
+        <img
+          id="logo-header"
+          src="assets/img/logo-ch.png"
+          alt="CH"
+          width="596"
+          height="596"
+          onerror="this.style.display = 'none'"
+        />
+        <div id="timer"></div>
+
+        <div id="player-panels"></div>
+      </div>
+      <div id="main">
+        <div id="board-wrap"><div id="board"></div></div>
+        <div id="side-panel">
+          <div id="panel-herramientas">
+            <button
+              class="btn icon"
+              id="btn-panel"
+              onclick="togglePanel()"
+              aria-expanded="true"
+              data-tip="Contraer panel (P)"
+              aria-label="Contraer panel"
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-contraer" /></svg>
+            </button>
+            <button
+              class="btn icon"
+              id="btn-animacion"
+              onclick="toggleAnimacion()"
+              aria-pressed="true"
+              data-tip="Animación encendida (A)"
+              aria-label="Apagar animación"
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-animacion" /></svg>
+            </button>
+          </div>
+          <div id="log-area" role="log" aria-live="polite"></div>
+          <div id="panel-datos">
+            <div id="turn-info">—</div>
+            <div id="dice-display">🎲 🎲</div>
+          </div>
+          <div id="controls">
+            <button
+              class="btn icon btn-dice"
+              id="btn-roll"
+              onclick="rollDice()"
+              data-tip="Lanzar dados (D)"
+              aria-label="Lanzar dados"
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-dados" /></svg>
+            </button>
+            <button
+              class="btn icon btn-buy"
+              id="btn-buy"
+              onclick="buyProp()"
+              data-tip="Comprar (C)"
+              aria-label="Comprar"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-comprar" /></svg>
+            </button>
+            <button
+              class="btn icon btn-auction"
+              id="btn-auction"
+              onclick="doAuction()"
+              data-tip="Subasta (S)"
+              aria-label="Subasta"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-subasta" /></svg>
+            </button>
+            <button
+              class="btn icon btn-house"
+              id="btn-house"
+              onclick="openBuildMenu()"
+              data-tip="Construir casa u hotel (B)"
+              aria-label="Construir casa u hotel"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-construir" /></svg>
+            </button>
+            <button
+              class="btn icon btn-mort"
+              id="btn-mort"
+              onclick="openMortgageMenu()"
+              data-tip="Hipotecar o liberar (H)"
+              aria-label="Hipotecar o liberar"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-hipoteca" /></svg>
+            </button>
+            <button
+              class="btn icon btn-auction"
+              id="btn-sell"
+              onclick="openSellMenu()"
+              data-tip="Vender propiedad (V)"
+              aria-label="Vender propiedad"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-vender" /></svg>
+            </button>
+            <button
+              class="btn icon btn-pass"
+              id="btn-pass"
+              onclick="endTurn()"
+              data-tip="Terminar turno (T)"
+              aria-label="Terminar turno"
+              disabled
+            >
+              <svg class="ico" aria-hidden="true"><use href="#i-terminar" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cifras de dinero -->
+    <div id="flotantes" aria-hidden="true"></div>
+
+    <!-- Ventana de mensajes -->
+    <div id="modal-overlay">
+      <div id="modal-box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+        <h2 id="mtitle"></h2>
+        <div id="mbody"></div>
+        <div class="mbtns" id="mbtns"></div>
+      </div>
+    </div>
+
+    <!-- Pantalla de ganador -->
+    <div id="screen-win">
+      <div class="trophy">🏆</div>
+      <h1>¡Ganador!</h1>
+      <p id="win-msg"></p>
+      <ol id="win-rank"></ol>
+      <button class="btn-start" onclick="location.reload()">Nueva partida</button>
+    </div>
+
+    <script src="src/datos/tablero.js"></script>
+    <script src="src/datos/propiedades.js"></script>
+    <script src="src/datos/cartas.js"></script>
+    <script src="src/datos/reglamento.js"></script>
+    <script src="src/features/partida.js"></script>
+    <script src="src/features/economia.js"></script>
+    <script src="src/features/movimiento.js"></script>
+    <script src="src/features/compra.js"></script>
+    <script src="src/features/carcel.js"></script>
+    <script src="src/features/cartas.js"></script>
+    <script src="src/features/construccion.js"></script>
+    <script src="src/features/hipoteca.js"></script>
+    <script src="src/features/venta.js"></script>
+    <script src="src/ui/animacion.js"></script>
+    <script src="src/ui/efectos.js"></script>
+    <script src="src/ui/tablero.js"></script>
+    <script src="src/ui/paneles.js"></script>
+    <script src="src/ui/controles.js"></script>
+    <script src="src/ui/modal.js"></script>
+    <script src="src/ui/menus.js"></script>
+    <script src="src/ui/inicio.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>

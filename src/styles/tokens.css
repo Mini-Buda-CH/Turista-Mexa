@@ -1,0 +1,106 @@
+/* Tokens de diseño */
+:root {
+  /* Colores de la marca */
+  --color-blurple: #5865f2;
+  --color-dark-blurple: #3442d9;
+  --color-hover-blurple: #8891f2;
+  --color-spring-green: #57f287;
+  --color-ember-orange: #fda220;
+  --color-ekko-red: #de2761;
+
+  /* Colores neutros */
+  --color-snow: #ffffff;
+  --color-off-white: #f6f6f6;
+  --color-fog: #babcd9;
+  --color-greyple: #99aab5;
+  --color-dim-grey: #50555f;
+  --color-dark-charcoal: #2c2f33;
+  --color-not-quite-black: #23272a;
+
+  /* Superficies */
+  --surface-cosmic-page: #0e0f2d;
+  --surface-cosmic-glow: #1b1d4f;
+  --surface-hover: #34373c;
+
+  /* Texto de error sobre superficies oscuras */
+  --color-error-texto: #ff8f8f;
+
+  /* Rellenos y líneas */
+  --color-fill-soft: rgba(255, 255, 255, 0.03);
+  --color-fill: rgba(255, 255, 255, 0.06);
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-overlay: rgba(14, 15, 45, 0.85);
+  --color-blurple-wash: rgba(88, 101, 242, 0.14);
+  --color-error-wash: rgba(222, 39, 97, 0.16);
+  --color-sombra: rgba(0, 0, 0, 0.45);
+
+  /* Jugadores */
+  --color-jugador-1: #f4c430;
+  --color-jugador-2: #22c55e;
+  --color-jugador-3: #3b82f6;
+  --color-jugador-4: #ef4444;
+  --color-jugador-5: #a855f7;
+  --color-jugador-6: #f97316;
+  --color-jugador-7: #14b8a6;
+  --color-jugador-8: #ec4899;
+
+  /* Bloques del tablero */
+  --color-bloque-naranja: #d85434;
+  --color-bloque-rosa: #d1516b;
+  --color-bloque-morado: #8b4a8c;
+  --color-bloque-azul-claro: #077c9a;
+  --color-bloque-cafe: #8a4e39;
+  --color-bloque-amarillo: #d49600;
+  --color-bloque-verde-claro: #979f14;
+  --color-bloque-azul-oscuro: #2f6e8f;
+  --color-bloque-verde-oscuro: #217925;
+  --color-bloque-rojo: #c20020;
+
+  /* Cartas y llamadas */
+  --color-carta: #dbd053;
+  --color-llamada: #e8985e;
+
+  /* Fondo de las pantallas de inicio y ganador */
+  --fondo-cosmico: linear-gradient(
+    160deg,
+    var(--surface-cosmic-page) 0%,
+    var(--surface-cosmic-glow) 50%,
+    var(--surface-cosmic-page) 100%
+  );
+
+  /* Tipografía */
+  --font-display: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-body:
+    'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Radios */
+  --radius-badges: 4px;
+  --radius-inputs: 12px;
+  --radius-buttons: 12px;
+  --radius-cards: 16px;
+  --radius-panels: 24px;
+  --radius-pills: 104px;
+
+  /* Sombras */
+  --shadow-sm: rgba(0, 0, 0, 0.4) 0px 2px 4px 0px;
+  --shadow-subtle: inset 0 0 0 1px var(--color-line);
+  --shadow-ficha: 0 1px 4px rgba(0, 0, 0, 0.7);
+
+  /* Espaciado */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+
+  /* Capas */
+  --z-panel: 20;
+  --z-tooltip: 50;
+  --z-flotante: 60;
+  --z-modal: 100;
+  --z-ganador: 110;
+}

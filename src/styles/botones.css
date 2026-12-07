@@ -1,0 +1,88 @@
+/* Botón secundario */
+.btn {
+  font-family: inherit;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--color-fog);
+  border: 1px solid var(--color-dim-grey);
+  border-radius: var(--radius-buttons);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-fill);
+  border-color: var(--color-snow);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Botón principal */
+.btn.btn-primary {
+  background: var(--color-blurple);
+  color: var(--color-snow);
+  border-color: var(--color-blurple);
+  letter-spacing: 0.016em;
+}
+
+.btn.btn-primary:hover:not(:disabled) {
+  background: var(--color-dark-blurple);
+  border-color: var(--color-dark-blurple);
+}
+
+/* Botón de icono */
+.btn.icon {
+  font-size: 20px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Nombre del botón */
+.btn[data-tip]:hover::after,
+.btn[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-dark-charcoal);
+  color: var(--color-snow);
+  box-shadow: var(--shadow-subtle), var(--shadow-sm);
+  border-radius: var(--radius-badges);
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+}
+
+#controls .btn:nth-child(4n + 1)::after {
+  left: 0;
+  transform: none;
+}
+#controls .btn:nth-child(4n)::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+#panel-herramientas .btn[data-tip]:hover::after,
+#panel-herramientas .btn[data-tip]:focus-visible::after {
+  bottom: auto;
+  top: calc(100% + 6px);
+  left: 0;
+  transform: none;
+}

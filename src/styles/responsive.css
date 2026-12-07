@@ -1,0 +1,58 @@
+/* Pantallas angostas o con poca altura */
+@media (max-width: 900px), (max-height: 520px) {
+  #main {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  #side-panel {
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid var(--color-dim-grey);
+  }
+
+  #screen-game {
+    height: auto;
+    min-height: 100vh;
+  }
+  #board-wrap {
+    container-type: normal;
+    padding: 8px 0;
+  }
+  #board {
+    --bs: min(96vw, max(96vh, 600px));
+  }
+  #screen-start h1 {
+    font-size: 40px;
+  }
+  #player-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    flex-basis: 100%;
+  }
+  #log-area {
+    max-height: 220px;
+  }
+  #btn-panel {
+    display: none;
+  }
+  #controls {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  #controls .btn:nth-child(4n + 1)::after,
+  #controls .btn:nth-child(4n)::after {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  #controls .btn:first-child::after {
+    left: 0;
+    transform: none;
+  }
+  #controls .btn:last-child::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}

@@ -1,0 +1,97 @@
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  font-feature-settings:
+    'cv01' on,
+    'ss03' on,
+    'zero' on;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--surface-cosmic-page);
+  color: var(--color-fog);
+  letter-spacing: 0.013em;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+b,
+strong,
+th {
+  font-weight: 700;
+}
+
+/* Campos de texto */
+input,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-fog);
+  background: var(--color-fill-soft);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inputs);
+  padding: 10px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-fog);
+}
+
+select option {
+  background: var(--color-dark-charcoal);
+  color: var(--color-fog);
+}
+
+/* Foco visible */
+:focus-visible {
+  outline: 2px solid var(--color-hover-blurple);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Iconos */
+.ico {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  input,
+  select,
+  .btn,
+  .btn-start,
+  .cell,
+  .pp {
+    transition: none;
+  }
+}
+
+.hidden {
+  display: none !important;
+}

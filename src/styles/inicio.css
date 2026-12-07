@@ -1,0 +1,107 @@
+/* Pantalla de inicio */
+#screen-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--fondo-cosmico);
+  padding: var(--spacing-24) var(--spacing-16);
+}
+
+/* Título */
+#screen-start h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-snow);
+  margin-bottom: var(--spacing-12);
+  text-align: center;
+}
+
+/* Subtítulo */
+#screen-start .sub {
+  color: var(--color-greyple);
+  font-size: 16px;
+  margin-bottom: var(--spacing-24);
+  text-align: center;
+}
+
+/* Formulario */
+.start-card {
+  background: var(--color-dark-charcoal);
+  box-shadow: var(--shadow-subtle);
+  border-radius: var(--radius-panels);
+  padding: var(--spacing-24);
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+/* Etiquetas */
+.start-card label {
+  display: block;
+  font-size: 13px;
+  color: var(--color-greyple);
+  margin-bottom: var(--spacing-4);
+}
+
+.start-card select,
+.start-card input {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
+
+/* Nombres de jugadores */
+#player-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8) var(--spacing-12);
+}
+
+.piw input {
+  margin-bottom: 0;
+}
+
+/* Jugadores ocultos */
+.piw.hidden {
+  display: none;
+}
+
+/* Botón para empezar */
+.btn-start {
+  width: 100%;
+  margin-top: var(--spacing-8);
+  padding: 18px 24px;
+  background: var(--color-blurple);
+  color: var(--color-snow);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.016em;
+  border: none;
+  border-radius: var(--radius-buttons);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-start:hover {
+  background: var(--color-dark-blurple);
+}
+
+#logo-inicio {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: var(--spacing-24);
+}
+
+#time-wrap {
+  margin-bottom: 0;
+}
